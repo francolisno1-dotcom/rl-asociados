@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariano Moreno 5947 | RL & Asociados</title>
+<meta name="description" content="Desarrollo con renders de alto impacto y propuesta arquitectónica diferenciada en una de las arterias principales de Wilde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../logo.png">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#0d0d0d;color:#e8e6e1;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#0d0d0d;--bg-2:#161513;--bg-3:#1f1d1a;
+  --sand:#e8e6e1;--sand-dim:#a8a39a;
+  --gold:#c9a961;--gold-bright:#d9bb73;--gold-soft:rgba(201,169,97,.12);
+  --line:rgba(232,230,225,.08);--line-strong:rgba(232,230,225,.18);
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none;transition:color .3s ease}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.display{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:-.01em}
+.container{max-width:1280px;margin:0 auto;padding:0 32px}
+@media(max-width:720px){.container{padding:0 20px}}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;background:rgba(13,13,13,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:all .4s ease}
+.nav.scrolled{padding:14px 0;background:rgba(13,13,13,.92);border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo img{width:40px;height:40px;object-fit:contain}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;letter-spacing:.02em;color:var(--sand)}
+.nav-logo-text span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{font-size:13px;font-weight:400;letter-spacing:.04em;color:var(--sand-dim);text-transform:uppercase}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{padding:11px 22px;border:1px solid var(--gold);color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:all .3s ease}
+.nav-cta:hover{background:var(--gold);color:var(--bg)}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.nav-burger span{width:24px;height:1.5px;background:var(--sand);transition:.3s}
+@media(max-width:960px){
+  .nav-links,.nav-cta{display:none}
+  .nav-burger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;gap:24px;position:fixed;top:74px;left:0;right:0;bottom:0;background:var(--bg);padding:48px 32px;align-items:flex-start}
+  .nav-links.open a{font-size:24px;font-family:'Cormorant Garamond',serif;text-transform:none;letter-spacing:0}
+}
+
+/* SECTIONS */
+section{padding:120px 0;position:relative}
+@media(max-width:720px){section{padding:80px 0}}
+.sec-eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:inline-flex;align-items:center;gap:14px}
+.sec-eyebrow::before{content:"";width:24px;height:1px;background:var(--gold)}
+.sec-title{font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.015em;margin-bottom:24px;max-width:800px}
+.sec-title em{font-style:italic;color:var(--gold);font-weight:300}
+.sec-sub{font-size:17px;color:var(--sand-dim);max-width:620px;margin-bottom:64px}
+
+/* WHATSAPP */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:99;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(37,211,102,.4);transition:all .3s ease;animation:waPulse 2.4s ease-in-out infinite}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@keyframes waPulse{0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.4),0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 8px 32px rgba(37,211,102,.4),0 0 0 16px rgba(37,211,102,0)}}
+
+/* FOOTER */
+footer{background:#080808;padding:80px 0 32px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:48px}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+.foot-brand img{width:56px;margin-bottom:20px}
+.foot-brand-name{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--sand);margin-bottom:16px}
+.foot-brand-name span{color:var(--gold)}
+.foot-tagline{font-size:14px;color:var(--sand-dim);max-width:280px;line-height:1.6}
+.foot-col h5{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.foot-col a{font-size:14px;color:var(--sand-dim)}
+.foot-col a:hover{color:var(--gold)}
+.foot-bottom{padding-top:32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--sand-dim);letter-spacing:.05em}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* BUTTONS */
+.btn-primary{padding:18px 36px;background:var(--gold);color:var(--bg);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:all .3s ease;display:inline-flex;align-items:center;gap:12px}
+.btn-primary:hover{background:var(--gold-bright);transform:translateY(-2px)}
+.btn-ghost{padding:18px 36px;border:1px solid var(--line-strong);color:var(--sand);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:all .3s ease;display:inline-flex;align-items:center;gap:12px}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* HERO de edificio */
+.eh{min-height:90vh;position:relative;display:flex;align-items:flex-end;padding:120px 0 80px;overflow:hidden}
+.eh-bg{position:absolute;inset:0;z-index:0}
+.eh-bg img{width:100%;height:100%;object-fit:cover}
+.eh-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.6) 0%,rgba(13,13,13,.3) 40%,rgba(13,13,13,.95) 100%)}
+.eh-bg-empty{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(201,169,97,.15),transparent 60%),linear-gradient(180deg,var(--bg-3),var(--bg))}
+.eh-content{position:relative;z-index:2}
+.eh-back{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-dim);margin-bottom:32px;display:inline-flex;align-items:center;gap:10px;opacity:0;animation:fadeUp 1s .1s forwards}
+.eh-back:hover{color:var(--gold)}
+.eh-status{display:inline-block;padding:6px 16px;border:1px solid var(--gold);color:var(--gold);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:24px;opacity:0;animation:fadeUp 1s .25s forwards}
+.eh-status.finalizado{border-color:var(--sand-dim);color:var(--sand-dim)}
+.eh-loc{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-dim);margin-bottom:16px;opacity:0;animation:fadeUp 1s .4s forwards}
+.eh-name{font-size:clamp(48px,8vw,108px);line-height:.95;letter-spacing:-.02em;color:var(--sand);margin-bottom:24px;opacity:0;animation:fadeUp 1s .55s forwards;max-width:1000px}
+.eh-name em{font-style:italic;color:var(--gold);font-weight:300}
+.eh-tagline{font-size:clamp(16px,1.4vw,20px);color:var(--sand-dim);max-width:620px;line-height:1.5;opacity:0;animation:fadeUp 1s .7s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* Sección descripción */
+.descripcion{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.desc-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+@media(max-width:900px){.desc-grid{grid-template-columns:1fr;gap:48px}}
+.desc-text p{font-size:17px;color:var(--sand-dim);line-height:1.75;margin-bottom:20px}
+.desc-info{background:var(--bg);border:1px solid var(--line);padding:40px}
+.info-row{padding:20px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.info-row:last-child{border-bottom:none}
+.info-row:first-child{padding-top:0}
+.info-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.info-value{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--sand);text-align:right;line-height:1.3}
+.info-list{list-style:none;text-align:right}
+.info-list li{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--sand);margin-bottom:6px;line-height:1.3}
+.info-list li:last-child{margin-bottom:0}
+
+/* GALERÍA */
+.galeria{background:var(--bg)}
+.gal-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;grid-auto-rows:200px}
+@media(max-width:900px){.gal-grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:180px}}
+@media(max-width:520px){.gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}}
+.gal-item{position:relative;overflow:hidden;cursor:pointer;background:var(--bg-2);transition:all .4s ease}
+.gal-item:hover{transform:scale(1.01)}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.gal-item:hover img{transform:scale(1.08)}
+/* Layout asimétrico tipo masonry */
+.gal-item.s1{grid-column:span 6;grid-row:span 2}
+.gal-item.s2{grid-column:span 6;grid-row:span 1}
+.gal-item.s3{grid-column:span 4;grid-row:span 1}
+.gal-item.s4{grid-column:span 4;grid-row:span 2}
+.gal-item.s5{grid-column:span 4;grid-row:span 1}
+.gal-item.s6{grid-column:span 6;grid-row:span 1}
+.gal-item.s7{grid-column:span 6;grid-row:span 2}
+.gal-item.s8{grid-column:span 4;grid-row:span 1}
+.gal-item.s9{grid-column:span 4;grid-row:span 1}
+@media(max-width:900px){
+  .gal-item.s1{grid-column:span 6;grid-row:span 2}
+  .gal-item.s2,.gal-item.s3,.gal-item.s4,.gal-item.s5,.gal-item.s6,.gal-item.s7,.gal-item.s8,.gal-item.s9{grid-column:span 3;grid-row:span 1}
+}
+@media(max-width:520px){
+  .gal-item.s1,.gal-item.s2,.gal-item.s3,.gal-item.s4,.gal-item.s5,.gal-item.s6,.gal-item.s7,.gal-item.s8,.gal-item.s9{grid-column:span 1;grid-row:span 1}
+}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:1000;display:none;align-items:center;justify-content:center;padding:40px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:90vh;object-fit:contain}
+.lb-close{position:absolute;top:24px;right:24px;width:48px;height:48px;border:1px solid var(--line-strong);color:var(--sand);font-size:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lb-close:hover{border-color:var(--gold);color:var(--gold)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border:1px solid var(--line-strong);color:var(--sand);font-size:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(13,13,13,.6)}
+.lb-nav:hover{border-color:var(--gold);color:var(--gold)}
+.lb-prev{left:24px}.lb-next{right:24px}
+
+/* VIDEO */
+.video-wrap{margin-top:48px;position:relative;aspect-ratio:16/9;background:var(--bg-2);border:1px solid var(--line);overflow:hidden}
+.video-wrap video{width:100%;height:100%;object-fit:cover}
+
+/* CTA FINAL */
+.cta-fin{background:var(--bg-2);border-top:1px solid var(--line);text-align:center}
+.cta-fin .sec-title{margin:0 auto 32px}
+.cta-fin .sec-sub{margin:0 auto 48px}
+.cta-actions{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+
+/* OTROS PROYECTOS */
+.otros{background:var(--bg);border-top:1px solid var(--line)}
+.otros-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+@media(max-width:900px){.otros-grid{grid-template-columns:1fr;gap:16px}}
+.otro-card{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);transition:all .4s ease}
+.otro-card:hover{border-color:var(--gold)}
+.otro-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.otro-card:hover img{transform:scale(1.06)}
+.otro-card-empty{display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--gold);opacity:.2;font-style:italic;height:100%}
+.otro-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,13,13,.95) 100%);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--sand)}
+.otro-loc{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-dim);margin-bottom:6px}
+.otro-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;line-height:1.1}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="../index.html#inicio" class="nav-logo">
+      <img src="../logo.png" alt="RL & Asociados">
+      <div class="nav-logo-text">RL <span>&</span> Asociados</div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html#inicio">Inicio</a>
+      <a href="../index.html#nosotros">Nosotros</a>
+      <a href="../index.html#proyectos">Proyectos</a>
+      <a href="../index.html#blog">Novedades</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </div>
+    <a href="../index.html#contacto" class="nav-cta">Consultar</a>
+    <div class="nav-burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+
+<section class="eh">
+  <div class="eh-bg"><img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401387/Gemini_Generated_Image_e6jffye6jffye6jf_zcdqgt.png" alt="Mariano Moreno 5947"></div>
+  <div class="container eh-content">
+    <a href="../index.html#proyectos" class="eh-back">← Volver a proyectos</a>
+    <div class="eh-status ">En construcción</div>
+    <div class="eh-loc">Wilde</div>
+    <h1 class="eh-name display">Mariano Moreno 5947</h1>
+    <p class="eh-tagline">Desarrollo con renders de alto impacto y propuesta arquitectónica diferenciada en una de las arterias principales de Wilde.</p>
+  </div>
+</section>
+
+<section class="descripcion">
+  <div class="container">
+    <div class="desc-grid">
+      <div class="desc-text reveal">
+        <div class="sec-eyebrow">El proyecto</div>
+        <h2 class="sec-title display" style="font-size:clamp(28px,3.5vw,44px);margin-bottom:32px">Un desarrollo <em>pensado</em> al detalle.</h2>
+        <p>Sobre Mariano Moreno, una de las avenidas más transitadas de Wilde, este edificio se distingue por su volumetría limpia y el cuidado en cada detalle exterior. La ubicación combina conectividad con la tranquilidad del entorno residencial.</p>
+      </div>
+      <div class="desc-info reveal">
+        <div class="info-row">
+          <div class="info-label">Ubicación</div>
+          <div class="info-value">Mariano Moreno 5947<br><span style="color:var(--sand-dim);font-size:14px;font-family:'Inter',sans-serif">Wilde</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Estado</div>
+          <div class="info-value">En construcción</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Tipologías</div>
+          <ul class="info-list"><li>Monoambientes</li><li>2 ambientes</li><li>3 ambientes</li></ul>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Amenities</div>
+          <ul class="info-list"><li>Hall de recepción</li><li>Cocheras</li><li>SUM</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="galeria">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:48px">
+      <div class="sec-eyebrow">Galería</div>
+      <h2 class="sec-title display" style="font-size:clamp(28px,3.5vw,44px)">Imágenes del <em>proyecto</em>.</h2>
+    </div>
+    <div class="gal-grid reveal" id="galGrid"><div class="gal-item s1" data-idx="0"><img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401386/Gemini_Generated_Image_oxh49xoxh49xoxh4_mjuckl.png" alt="" loading="lazy"></div>
+<div class="gal-item s2" data-idx="1"><img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401385/Gemini_Generated_Image_i4b0svi4b0svi4b0_udnjke.png" alt="" loading="lazy"></div>
+<div class="gal-item s3" data-idx="2"><img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401368/moreno_hall_de_afuera_jpvaog.png" alt="" loading="lazy"></div>
+<div class="gal-item s4" data-idx="3"><img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401366/Captura_de_pantalla_2026-01-25_003404_zhik70.png" alt="" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="cta-fin">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow" style="justify-content:center">Consultar</div>
+      <h2 class="sec-title display">¿Te interesa <em>Mariano Moreno 5947</em>?</h2>
+      <p class="sec-sub">Escribinos y te contamos sobre disponibilidad, planes de pago y todos los detalles del proyecto.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/5491134585825?text=Hola!%20Me%20interesa%20el%20proyecto%20Mariano%20Moreno%205947" class="btn-primary" target="_blank">Consultar por WhatsApp →</a>
+        <a href="../index.html#contacto" class="btn-ghost">Formulario de contacto</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="otros">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">Otros proyectos</div>
+        <h2 class="sec-title display" style="font-size:clamp(28px,3.5vw,44px)">Seguí <em>explorando</em>.</h2>
+      </div>
+      <a href="../index.html#proyectos" class="btn-ghost" style="padding:14px 28px">Ver todos →</a>
+    </div>
+    <div class="otros-grid">
+        <a href="urban-garden-lamadrid.html" class="otro-card">
+          <div class="otro-card-empty">U</div>
+          <div class="otro-overlay">
+            <div class="otro-loc">Wilde</div>
+            <div class="otro-name">Urban Garden</div>
+          </div>
+        </a>
+
+        <a href="bahia-blanca-208.html" class="otro-card">
+          <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770403084/Fachada_bahia_208_esq_zeballos_qztaai.png" alt="Bahía Blanca 208" loading="lazy">
+          <div class="otro-overlay">
+            <div class="otro-loc">Wilde</div>
+            <div class="otro-name">Bahía Blanca 208</div>
+          </div>
+        </a>
+
+        <a href="bahia-blanca-402.html" class="otro-card">
+          <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401610/Gemini_Generated_Image_cameg9cameg9came_x5ahpm.png" alt="Bahía Blanca 402" loading="lazy">
+          <div class="otro-overlay">
+            <div class="otro-loc">Wilde</div>
+            <div class="otro-name">Bahía Blanca 402</div>
+          </div>
+        </a></div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="../logo.png" alt="RL & Asociados">
+        <div class="foot-brand-name">RL <span>&</span> Asociados</div>
+        <p class="foot-tagline">Desarrollos inmobiliarios de calidad en la zona sur del Gran Buenos Aires.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="../index.html#inicio">Inicio</a></li>
+          <li><a href="../index.html#nosotros">Nosotros</a></li>
+          <li><a href="../index.html#proyectos">Proyectos</a></li>
+          <li><a href="../index.html#blog">Novedades</a></li>
+          <li><a href="../index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Proyectos</h5>
+        <ul>
+          <li><a href="../index.html#proyectos">En construcción</a></li>
+          <li><a href="../index.html#proyectos">Finalizados</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="https://wa.me/5491134585825">+54 9 11 3458-5825</a></li>
+          <li><a href="mailto:contacto@rl-asociados.com.ar">contacto@rl-asociados.com.ar</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 RL & Asociados — Todos los derechos reservados.</div>
+      <div>Diseñado con cuidado.</div>
+    </div>
+  </div>
+</footer>
+
+
+<a href="https://wa.me/5491134585825" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+
+<!-- Lightbox -->
+<div class="lb" id="lb">
+  <div class="lb-close" id="lbClose">×</div>
+  <div class="lb-nav lb-prev" id="lbPrev">‹</div>
+  <div class="lb-nav lb-next" id="lbNext">›</div>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+const burger=document.getElementById('burger');
+const navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+function initReveal(){
+  const els=document.querySelectorAll('.reveal:not(.visible)');
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});
+  els.forEach(el=>obs.observe(el));
+}
+initReveal();
+
+
+// LIGHTBOX
+const LB_IMGS = ['https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401386/Gemini_Generated_Image_oxh49xoxh49xoxh4_mjuckl.png', 'https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401385/Gemini_Generated_Image_i4b0svi4b0svi4b0_udnjke.png', 'https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401368/moreno_hall_de_afuera_jpvaog.png', 'https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401366/Captura_de_pantalla_2026-01-25_003404_zhik70.png'];
+let lbIdx = 0;
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lbImg');
+function openLb(i){lbIdx=i;lbImg.src=LB_IMGS[i];lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+function nextLb(){lbIdx=(lbIdx+1)%LB_IMGS.length;lbImg.src=LB_IMGS[lbIdx];}
+function prevLb(){lbIdx=(lbIdx-1+LB_IMGS.length)%LB_IMGS.length;lbImg.src=LB_IMGS[lbIdx];}
+document.querySelectorAll('.gal-item').forEach((el,i)=>el.addEventListener('click',()=>openLb(i)));
+document.getElementById('lbClose').addEventListener('click',closeLb);
+document.getElementById('lbNext').addEventListener('click',nextLb);
+document.getElementById('lbPrev').addEventListener('click',prevLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowRight')nextLb();
+  if(e.key==='ArrowLeft')prevLb();
+});
+</script>
+</body>
+</html>

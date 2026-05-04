@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RL & Asociados | Desarrolladora Inmobiliaria</title>
+<meta name="description" content="RL & Asociados — Desarrollos inmobiliarios de calidad en zona sur de Buenos Aires. Invertí en tu futuro con confianza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#0d0d0d;color:#e8e6e1;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#0d0d0d;--bg-2:#161513;--bg-3:#1f1d1a;
+  --sand:#e8e6e1;--sand-dim:#a8a39a;
+  --gold:#c9a961;--gold-bright:#d9bb73;--gold-soft:rgba(201,169,97,.12);
+  --line:rgba(232,230,225,.08);--line-strong:rgba(232,230,225,.18);
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none;transition:color .3s ease}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.display{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:-.01em}
+.container{max-width:1280px;margin:0 auto;padding:0 32px}
+@media(max-width:720px){.container{padding:0 20px}}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;background:rgba(13,13,13,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:all .4s ease}
+.nav.scrolled{padding:14px 0;background:rgba(13,13,13,.92);border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo img{width:40px;height:40px;object-fit:contain}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;letter-spacing:.02em;color:var(--sand)}
+.nav-logo-text span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{font-size:13px;font-weight:400;letter-spacing:.04em;color:var(--sand-dim);text-transform:uppercase}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{padding:11px 22px;border:1px solid var(--gold);color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:all .3s ease}
+.nav-cta:hover{background:var(--gold);color:var(--bg)}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.nav-burger span{width:24px;height:1.5px;background:var(--sand);transition:.3s}
+@media(max-width:960px){
+  .nav-links,.nav-cta{display:none}
+  .nav-burger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;gap:24px;position:fixed;top:74px;left:0;right:0;bottom:0;background:var(--bg);padding:48px 32px;align-items:flex-start}
+  .nav-links.open a{font-size:24px;font-family:'Cormorant Garamond',serif;text-transform:none;letter-spacing:0}
+}
+
+/* SECTIONS */
+section{padding:120px 0;position:relative}
+@media(max-width:720px){section{padding:80px 0}}
+.sec-eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:inline-flex;align-items:center;gap:14px}
+.sec-eyebrow::before{content:"";width:24px;height:1px;background:var(--gold)}
+.sec-title{font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.015em;margin-bottom:24px;max-width:800px}
+.sec-title em{font-style:italic;color:var(--gold);font-weight:300}
+.sec-sub{font-size:17px;color:var(--sand-dim);max-width:620px;margin-bottom:64px}
+
+/* WHATSAPP */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:99;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(37,211,102,.4);transition:all .3s ease;animation:waPulse 2.4s ease-in-out infinite}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@keyframes waPulse{0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.4),0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 8px 32px rgba(37,211,102,.4),0 0 0 16px rgba(37,211,102,0)}}
+
+/* FOOTER */
+footer{background:#080808;padding:80px 0 32px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:48px}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+.foot-brand img{width:56px;margin-bottom:20px}
+.foot-brand-name{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--sand);margin-bottom:16px}
+.foot-brand-name span{color:var(--gold)}
+.foot-tagline{font-size:14px;color:var(--sand-dim);max-width:280px;line-height:1.6}
+.foot-col h5{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.foot-col a{font-size:14px;color:var(--sand-dim)}
+.foot-col a:hover{color:var(--gold)}
+.foot-bottom{padding-top:32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--sand-dim);letter-spacing:.05em}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* BUTTONS */
+.btn-primary{padding:18px 36px;background:var(--gold);color:var(--bg);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:all .3s ease;display:inline-flex;align-items:center;gap:12px}
+.btn-primary:hover{background:var(--gold-bright);transform:translateY(-2px)}
+.btn-ghost{padding:18px 36px;border:1px solid var(--line-strong);color:var(--sand);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:all .3s ease;display:inline-flex;align-items:center;gap:12px}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:120px 0 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(201,169,97,.08),transparent 50%),radial-gradient(ellipse at 20% 80%,rgba(201,169,97,.04),transparent 60%),var(--bg);z-index:0}
+.hero-bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(232,230,225,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(232,230,225,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%)}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:32px;opacity:0;animation:fadeUp 1s .2s forwards}
+.hero-eyebrow::before{content:"";width:32px;height:1px;background:var(--gold)}
+.hero-title{font-size:clamp(44px,7vw,96px);line-height:1;letter-spacing:-.02em;margin-bottom:32px;opacity:0;animation:fadeUp 1s .4s forwards}
+.hero-title em{font-style:italic;color:var(--gold);font-weight:300}
+.hero-sub{font-size:clamp(15px,1.2vw,18px);color:var(--sand-dim);max-width:540px;margin-bottom:48px;opacity:0;animation:fadeUp 1s .6s forwards}
+.hero-actions{display:flex;gap:20px;flex-wrap:wrap;opacity:0;animation:fadeUp 1s .8s forwards}
+.hero-stats{position:absolute;bottom:60px;right:32px;display:flex;gap:48px;z-index:2;opacity:0;animation:fadeUp 1s 1s forwards}
+.hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--gold);line-height:1}
+.hero-stat-lbl{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--sand-dim);margin-top:8px}
+@media(max-width:720px){.hero-stats{display:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;margin-bottom:64px}
+.sec-head .sec-sub{margin-bottom:0}
+
+/* NOSOTROS */
+.nosotros{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nos-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+@media(max-width:900px){.nos-grid{grid-template-columns:1fr;gap:48px}}
+.nos-text p{font-size:17px;color:var(--sand-dim);margin-bottom:20px;line-height:1.7}
+.nos-text p:last-child{margin-bottom:0}
+.nos-visual{position:relative;aspect-ratio:4/5;background:linear-gradient(135deg,var(--bg-3),var(--bg));border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.nos-visual img{width:60%;opacity:.85;filter:drop-shadow(0 20px 60px rgba(201,169,97,.2))}
+.nos-visual::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--gold-soft),transparent 70%)}
+.nos-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:96px;padding-top:64px;border-top:1px solid var(--line)}
+@media(max-width:720px){.nos-pillars{grid-template-columns:1fr;gap:48px}}
+.pillar-num{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold);font-style:italic;margin-bottom:16px}
+.pillar h4{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;margin-bottom:12px;color:var(--sand)}
+.pillar p{font-size:15px;color:var(--sand-dim);line-height:1.6}
+
+/* PROYECTOS GRID */
+.proyectos{background:var(--bg)}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{padding:10px 18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sand-dim);border:1px solid var(--line);transition:all .3s ease}
+.filter-btn:hover,.filter-btn.active{border-color:var(--gold);color:var(--gold)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+@media(max-width:1024px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.proj-grid{grid-template-columns:1fr}}
+.proj-card{position:relative;background:var(--bg-2);border:1px solid var(--line);overflow:hidden;transition:all .5s ease;display:flex;flex-direction:column}
+.proj-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.proj-img-wrap{aspect-ratio:4/5;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--bg-3) 0%,#2a2723 50%,var(--bg-3) 100%)}
+.proj-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.proj-card:hover .proj-img-wrap img{transform:scale(1.05)}
+.proj-img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(13,13,13,.6) 100%);pointer-events:none}
+.proj-img-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:96px;color:var(--gold);opacity:.15;font-style:italic}
+.proj-status{position:absolute;top:20px;left:20px;z-index:2;padding:6px 14px;background:rgba(13,13,13,.8);backdrop-filter:blur(8px);border:1px solid var(--gold);color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.proj-status.finalizado{border-color:var(--sand-dim);color:var(--sand-dim)}
+.proj-body{padding:28px;flex:1;display:flex;flex-direction:column}
+.proj-loc{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand-dim);margin-bottom:8px}
+.proj-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;margin-bottom:16px;color:var(--sand);line-height:1.1}
+.proj-desc{font-size:14px;color:var(--sand-dim);line-height:1.6;margin-bottom:24px;flex:1}
+.proj-link{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:8px;transition:gap .3s ease;align-self:flex-start}
+.proj-card:hover .proj-link{gap:14px}
+
+/* AMENITIES */
+.amenities{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.am-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+@media(max-width:900px){.am-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.am-grid{grid-template-columns:1fr}}
+.am-item{background:var(--bg-2);padding:48px 28px;text-align:center;transition:background .3s ease}
+.am-item:hover{background:var(--bg-3)}
+.am-icon{width:48px;height:48px;margin:0 auto 20px;color:var(--gold)}
+.am-icon svg{width:100%;height:100%}
+.am-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--sand);font-weight:500}
+
+/* BLOG */
+.blog{background:var(--bg)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+@media(max-width:900px){.blog-grid{grid-template-columns:1fr}}
+.blog-card{background:var(--bg-2);border:1px solid var(--line);padding:36px 32px;transition:all .4s ease;cursor:pointer;display:flex;flex-direction:column}
+.blog-card:hover{border-color:var(--gold);background:var(--bg-3)}
+.blog-date{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.blog-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;line-height:1.2;margin-bottom:16px;color:var(--sand)}
+.blog-excerpt{font-size:14px;color:var(--sand-dim);line-height:1.6;margin-bottom:28px;flex:1}
+.blog-link{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:8px}
+
+/* CONTACTO */
+.contacto{background:var(--bg-2);border-top:1px solid var(--line)}
+.cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+@media(max-width:900px){.cont-grid{grid-template-columns:1fr;gap:48px}}
+.cont-info-block{margin-bottom:40px}
+.cont-info-block:last-child{margin-bottom:0}
+.cont-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.cont-value{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--sand);font-weight:500;line-height:1.4}
+.cont-value a:hover{color:var(--gold)}
+.form-row{margin-bottom:24px}
+.form-row label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand-dim);margin-bottom:10px}
+.form-row input,.form-row textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line-strong);padding:12px 0;color:var(--sand);font-size:16px;font-family:inherit;transition:border-color .3s ease}
+.form-row input:focus,.form-row textarea:focus{outline:none;border-bottom-color:var(--gold)}
+.form-row textarea{resize:vertical;min-height:100px}
+.form-submit{margin-top:16px;padding:18px 36px;background:var(--gold);color:var(--bg);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:all .3s ease;display:inline-flex;align-items:center;gap:12px}
+.form-submit:hover{background:var(--gold-bright);transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html#inicio" class="nav-logo">
+      <img src="logo.png" alt="RL & Asociados">
+      <div class="nav-logo-text">RL <span>&</span> Asociados</div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#nosotros">Nosotros</a>
+      <a href="index.html#proyectos">Proyectos</a>
+      <a href="index.html#blog">Novedades</a>
+      <a href="index.html#contacto">Contacto</a>
+    </div>
+    <a href="index.html#contacto" class="nav-cta">Consultar</a>
+    <div class="nav-burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="hero-eyebrow">Desarrolladora inmobiliaria</div>
+    <h1 class="hero-title display">Invertí en tu futuro<br>con <em>confianza</em>.</h1>
+    <p class="hero-sub">Diseñamos y construimos los espacios que definen la zona sur de Buenos Aires. Más de una década transformando ideas en hogares y oportunidades de inversión.</p>
+    <div class="hero-actions">
+      <a href="#proyectos" class="btn-primary">Ver proyectos →</a>
+      <a href="#nosotros" class="btn-ghost">Conocenos</a>
+    </div>
+  </div>
+  <div class="container hero-stats">
+    <div><div class="hero-stat-num display">15+</div><div class="hero-stat-lbl">Desarrollos</div></div>
+    <div><div class="hero-stat-num display">10</div><div class="hero-stat-lbl">Años de trayectoria</div></div>
+  </div>
+</section>
+
+<section class="nosotros" id="nosotros">
+  <div class="container">
+    <div class="nos-grid">
+      <div class="nos-text reveal">
+        <div class="sec-eyebrow">Nosotros</div>
+        <h2 class="sec-title display">Construimos la <em>ciudad</em> que viene.</h2>
+        <p>RL & Asociados es una desarrolladora inmobiliaria con más de una década de trayectoria en zona sur del Gran Buenos Aires. Nos especializamos en proyectos residenciales que combinan diseño contemporáneo, calidad constructiva y ubicaciones estratégicas.</p>
+        <p>Cada edificio que desarrollamos es el resultado de una mirada cuidada sobre el espacio, los materiales y la experiencia de quienes lo habitan. Trabajamos con el compromiso de entregar valor real, tanto para quien busca un hogar como para quien busca una inversión sólida.</p>
+      </div>
+      <div class="nos-visual reveal"><img src="logo.png" alt="RL & Asociados"></div>
+    </div>
+    <div class="nos-pillars">
+      <div class="pillar reveal"><div class="pillar-num display">01</div><h4>Diseño con propósito</h4><p>Cada proyecto se piensa desde la calidad de vida: luz natural, ventilación cruzada y distribuciones funcionales.</p></div>
+      <div class="pillar reveal"><div class="pillar-num display">02</div><h4>Construcción de calidad</h4><p>Trabajamos con materiales premium y procesos auditados para garantizar durabilidad y valorización en el tiempo.</p></div>
+      <div class="pillar reveal"><div class="pillar-num display">03</div><h4>Inversión segura</h4><p>Acompañamos al inversor desde el pozo hasta la entrega, con planes de pago flexibles y respaldo permanente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proyectos" id="proyectos">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">Nuestros proyectos</div>
+        <h2 class="sec-title display">Desarrollos que <em>definen</em> la zona sur.</h2>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="construccion">En construcción</button>
+        <button class="filter-btn" data-filter="finalizado">Finalizados</button>
+      </div>
+    </div>
+    <div class="proj-grid" id="projGrid">
+      <article class="proj-card" data-status="construccion">
+        <a href="edificios/urban-garden-lamadrid.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status ">En construcción</div>
+            <div class="proj-img-placeholder">U</div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Urban Garden</h3>
+            <p class="proj-desc">Desarrollo emblemático con propuesta urbana integradora. Un edificio diseñado para quienes buscan calidad de vida sin renunciar a la conexión con la ciudad.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="construccion">
+        <a href="edificios/bahia-blanca-208.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status ">En construcción</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770403084/Fachada_bahia_208_esq_zeballos_qztaai.png" alt="Bahía Blanca 208" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Bahía Blanca 208</h3>
+            <p class="proj-desc">Edificio en esquina con propuesta urbana integradora. Cocheras y bauleras opcionales, y unidades aptas profesional.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="construccion">
+        <a href="edificios/bahia-blanca-402.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status ">En construcción</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401610/Gemini_Generated_Image_cameg9cameg9came_x5ahpm.png" alt="Bahía Blanca 402" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Bahía Blanca 402</h3>
+            <p class="proj-desc">Edificio moderno con interiores cuidados al detalle. Propuesta versátil con unidades de 2 y 3 ambientes.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="construccion">
+        <a href="edificios/mariano-moreno-5947.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status ">En construcción</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770401387/Gemini_Generated_Image_e6jffye6jffye6jf_zcdqgt.png" alt="Mariano Moreno 5947" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Mariano Moreno 5947</h3>
+            <p class="proj-desc">Desarrollo con renders de alto impacto y propuesta arquitectónica diferenciada en una de las arterias principales de Wilde.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="construccion">
+        <a href="edificios/bolivar-6161.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status ">En construcción</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770402097/Gemini_Generated_Image_xmp9rcxmp9rcxmp9_ffvovq.png" alt="Bolivar 6161" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Bolivar 6161</h3>
+            <p class="proj-desc">Edificio con amenities completos: solarium en planta alta y estacionamiento propio. Diseño contemporáneo en zona consolidada.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="construccion">
+        <a href="edificios/soreda-6173.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status ">En construcción</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770402396/soreda_esquina_x0beyu.png" alt="Salvador Soreda 6173" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Salvador Soreda 6173</h3>
+            <p class="proj-desc">Edificio en esquina con interiores luminosos. Unidades de 2 y 3 ambientes con balcones al frente.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="construccion">
+        <a href="edificios/lomas-de-zamora-176.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status ">En construcción</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770405744/lomas_de_zamora_176_frente_jxf21c.png" alt="Lomas de Zamora 176" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Lomas de Zamora 176</h3>
+            <p class="proj-desc">Edificio boutique con patio propio. Pocas unidades, mucha personalización y atención al detalle.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="construccion">
+        <a href="edificios/2m19.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status ">En construcción</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770407816/2M19_fachada_mnzv0l.png" alt="2M19" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">2M19</h3>
+            <p class="proj-desc">Proyecto con identidad arquitectónica propia. Plantas de 2 y 3 ambientes con fachada distintiva.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="finalizado">
+        <a href="edificios/pueblo-nuevo.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status finalizado">Finalizado</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770655326/pueblo_nuevo_fachada_real_ljbbdo.png" alt="Pueblo Nuevo" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Hudson</div>
+            <h3 class="proj-name">Pueblo Nuevo</h3>
+            <p class="proj-desc">Complejo residencial finalizado en Hudson. Amenities completos y entorno con espacios verdes.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="finalizado">
+        <a href="edificios/bragado-6359.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status finalizado">Finalizado</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770653492/bragado_terminado_fachada_hnaipo.jpg" alt="Bragado 6359" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Bragado 6359</h3>
+            <p class="proj-desc">Edificio finalizado con amenities premium. Referencia de calidad constructiva en la zona.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="finalizado">
+        <a href="edificios/raquel-espanol-249.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status finalizado">Finalizado</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770653950/raquel_fachada_real_loxoeu.png" alt="Raquel Español 249" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Raquel Español 249</h3>
+            <p class="proj-desc">Proyecto entregado con altísima valorización post-entrega. Unidades de 2 y 3 ambientes.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="finalizado">
+        <a href="edificios/belgrano-5992.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status finalizado">Finalizado</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1770689826/Gemini_Generated_Image_fks6zqfks6zqfks6_lihfvo.png" alt="Belgrano 5992" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Belgrano 5992</h3>
+            <p class="proj-desc">Edificio entregado con interiores de cocina equipada y hall de entrada de gran impacto.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="finalizado">
+        <a href="edificios/martin-fierro-414.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status finalizado">Finalizado</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1772912331/0d82013f-1b1a-4706-acaf-c9aadf7baf2e.png" alt="Martín Fierro 414" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Martín Fierro 414</h3>
+            <p class="proj-desc">Desarrollo entregado y 100% habitado. Excelente nivel de terminaciones.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="proj-card" data-status="finalizado">
+        <a href="edificios/boulevard-64.html" style="display:contents">
+          <div class="proj-img-wrap">
+            <div class="proj-status finalizado">Finalizado</div>
+            <img src="https://res.cloudinary.com/ddhnh6xat/image/upload/v1772914808/ee88f19b-c0de-4de5-bac3-47f79433d4a3.png" alt="Boulevard 64" loading="lazy">
+          </div>
+          <div class="proj-body">
+            <div class="proj-loc">Wilde</div>
+            <h3 class="proj-name">Boulevard 64</h3>
+            <p class="proj-desc">Último proyecto finalizado del portfolio. Entrega reciente con altísima demanda.</p>
+            <span class="proj-link">Ver detalles →</span>
+          </div>
+        </a>
+      </article></div>
+  </div>
+</section>
+
+<section class="amenities">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:64px">
+      <div class="sec-eyebrow" style="justify-content:center">Amenities</div>
+      <h2 class="sec-title display" style="margin:0 auto 16px">Espacios <em>pensados</em> para vivir mejor.</h2>
+      <p class="sec-sub" style="margin:0 auto">Elegí el edificio que mejor se acople a tu estilo de vida.</p>
+    </div>
+    <div class="am-grid reveal">
+      <div class="am-item"><div class="am-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 18c2-1 4-1 6 0s4 1 6 0 4-1 6 0M2 14c2-1 4-1 6 0s4 1 6 0 4-1 6 0M4 10h16M6 10V6h12v4"/></svg></div><div class="am-name">Sky Club & Piscina</div></div>
+      <div class="am-item"><div class="am-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 4v16M18 4v16M2 8h4M18 8h4M2 16h4M18 16h4M6 12h12"/></svg></div><div class="am-name">Gimnasio</div></div>
+      <div class="am-item"><div class="am-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9h18M7 14h4M7 16h6"/></svg></div><div class="am-name">Business Area</div></div>
+      <div class="am-item"><div class="am-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-6h6v6M9 11h.01M15 11h.01"/></svg></div><div class="am-name">Salón & Parrilla</div></div>
+      <div class="am-item"><div class="am-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div><div class="am-name">Solarium</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blog" id="blog">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">Novedades</div>
+        <h2 class="sec-title display">Últimas <em>noticias</em>.</h2>
+      </div>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-card reveal">
+        <div class="blog-date">15 · Abril · 2026</div>
+        <h3 class="blog-title">Avances de obra en Urban Garden Lamadrid</h3>
+        <p class="blog-excerpt">El desarrollo más ambicioso del año avanza al 60% de obra. Conocé los detalles de su próxima entrega y las unidades disponibles.</p>
+        <a href="#" class="blog-link">Leer más →</a>
+      </article>
+      <article class="blog-card reveal">
+        <div class="blog-date">02 · Abril · 2026</div>
+        <h3 class="blog-title">Por qué invertir en Wilde es una oportunidad única</h3>
+        <p class="blog-excerpt">Análisis del crecimiento sostenido del valor del metro cuadrado en zona sur y las proyecciones para los próximos años.</p>
+        <a href="#" class="blog-link">Leer más →</a>
+      </article>
+      <article class="blog-card reveal">
+        <div class="blog-date">20 · Marzo · 2026</div>
+        <h3 class="blog-title">Entregamos las llaves de Boulevard 64</h3>
+        <p class="blog-excerpt">Un nuevo proyecto finalizado se suma a nuestro portfolio. Compartimos imágenes de la entrega y testimonios de los nuevos propietarios.</p>
+        <a href="#" class="blog-link">Leer más →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="container">
+    <div class="cont-grid">
+      <div class="reveal">
+        <div class="sec-eyebrow">Contacto</div>
+        <h2 class="sec-title display">Hablemos de tu próxima <em>inversión</em>.</h2>
+        <p class="sec-sub">Nuestro equipo está disponible para asesorarte sobre disponibilidad, planes de pago y oportunidades exclusivas.</p>
+        <div class="cont-info-block"><div class="cont-label">WhatsApp</div><div class="cont-value"><a href="https://wa.me/5491134585825">+54 9 11 3458-5825</a></div></div>
+        <div class="cont-info-block"><div class="cont-label">Email</div><div class="cont-value"><a href="mailto:contacto@rl-asociados.com.ar">contacto@rl-asociados.com.ar</a></div></div>
+        <div class="cont-info-block"><div class="cont-label">Zona</div><div class="cont-value">Wilde · Bernal · La Plata · Hudson</div></div>
+      </div>
+      <form class="reveal" id="contactForm">
+        <div class="form-row"><label>Nombre</label><input type="text" name="nombre" required></div>
+        <div class="form-row"><label>Email</label><input type="email" name="email" required></div>
+        <div class="form-row"><label>Teléfono</label><input type="tel" name="telefono"></div>
+        <div class="form-row"><label>Proyecto de interés</label><input type="text" name="proyecto" placeholder="Opcional"></div>
+        <div class="form-row"><label>Mensaje</label><textarea name="mensaje" rows="3"></textarea></div>
+        <button type="submit" class="form-submit">Enviar consulta →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="logo.png" alt="RL & Asociados">
+        <div class="foot-brand-name">RL <span>&</span> Asociados</div>
+        <p class="foot-tagline">Desarrollos inmobiliarios de calidad en la zona sur del Gran Buenos Aires.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="index.html#inicio">Inicio</a></li>
+          <li><a href="index.html#nosotros">Nosotros</a></li>
+          <li><a href="index.html#proyectos">Proyectos</a></li>
+          <li><a href="index.html#blog">Novedades</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Proyectos</h5>
+        <ul>
+          <li><a href="index.html#proyectos">En construcción</a></li>
+          <li><a href="index.html#proyectos">Finalizados</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="https://wa.me/5491134585825">+54 9 11 3458-5825</a></li>
+          <li><a href="mailto:contacto@rl-asociados.com.ar">contacto@rl-asociados.com.ar</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 RL & Asociados — Todos los derechos reservados.</div>
+      <div>Diseñado con cuidado.</div>
+    </div>
+  </div>
+</footer>
+
+
+<a href="https://wa.me/5491134585825" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+
+<script>
+
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+const burger=document.getElementById('burger');
+const navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+function initReveal(){
+  const els=document.querySelectorAll('.reveal:not(.visible)');
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});
+  els.forEach(el=>obs.observe(el));
+}
+initReveal();
+
+
+// Filtros de proyectos
+document.getElementById('filterBar').addEventListener('click',e=>{
+  if(!e.target.matches('.filter-btn'))return;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  const f=e.target.dataset.filter;
+  document.querySelectorAll('.proj-card').forEach(c=>{
+    c.style.display=(f==='all'||c.dataset.status===f)?'flex':'none';
+  });
+});
+
+// Form -> WhatsApp
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new FormData(e.target);
+  const msg=`Hola! Soy ${d.get('nombre')}.%0A%0AEmail: ${d.get('email')}%0ATeléfono: ${d.get('telefono')||'-'}%0AProyecto: ${d.get('proyecto')||'-'}%0A%0A${d.get('mensaje')||''}`;
+  window.open(`https://wa.me/5491134585825?text=${msg}`,'_blank');
+});
+</script>
+</body>
+</html>
